@@ -43,12 +43,16 @@ public:
   // true once after "download now" was pressed
   bool consumeRefreshRequest();
 
+  // display test requested in the web interface: -1 none, 0 off, 1 all segments, 2 position numbers
+  int consumeTestRequest();
+
 private:
   void registerRoutes();
   bool checkAuth();
   void handleRoot();
   void handleSave();
   void handleRefresh();
+  void handleTest();
   void handleNotFound();
   void sendPage(const String& body, int code = 200);
 
@@ -60,6 +64,7 @@ private:
   bool started_ = false;
   bool setupMode_ = false;
   bool refreshRequested_ = false;
+  int testRequest_ = -1;
   unsigned long setupStartMs_ = 0;
   unsigned long setupTimeoutMs_ = 0;
   unsigned long restartAtMs_ = 0;

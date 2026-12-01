@@ -109,10 +109,10 @@
   #define DISPLAY_CHIPS        2
 
   // NodeMCU / Wemos D1 mini labels in the comments
-  #define PIN_TA6932_STB_1     12   // D6
-  #define PIN_TA6932_STB_2     14   // D5
-  #define PIN_TA6932_CLK       13   // D7
-  #define PIN_TA6932_DIN       0    // D3, boot strap pin, must not be pulled low at power-up
+  #define PIN_TA6932_STB_1     14   // D5
+  #define PIN_TA6932_STB_2     2    // D4, boot strap pin, must not be pulled low at power-up
+  #define PIN_TA6932_CLK       12   // D6
+  #define PIN_TA6932_DIN       13   // D7
   // only used with DISPLAY_CHIPS 3
   #define PIN_TA6932_STB_3     15   // D8
   #define PIN_TA6932_CLK_3     PIN_TA6932_CLK

@@ -7,25 +7,25 @@
 <text x="480.0" y="150" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="bold">U1  ESP32 DevKit</text>
 <text x="480.0" y="170" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="normal">(grey: ESP8266 NodeMCU / D1 mini)</text>
 <text x="620" y="224.5" font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">IO19</text>
-<text x="620" y="238" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">GPIO12 / D6</text>
+<text x="620" y="238" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">GPIO14 / D5</text>
 <line x1="630" y1="220" x2="676" y2="220" stroke="#ca8a04" stroke-width="2"/>
 <circle cx="630" cy="220" r="2.5" fill="#ca8a04"/>
 <polygon points="676,220 685,210.0 722.8,210.0 722.8,230.0 685,230.0" fill="#ffffff" stroke="#ca8a04" stroke-width="1.6"/>
 <text x="703.9" y="224.5" font-family="Consolas, Menlo, monospace" font-size="12" fill="#ca8a04" text-anchor="middle" font-weight="bold">STB1</text>
 <text x="620" y="286.5" font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">IO17</text>
-<text x="620" y="300" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">GPIO14 / D5</text>
+<text x="620" y="300" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">GPIO2 / D4</text>
 <line x1="630" y1="282" x2="676" y2="282" stroke="#a16207" stroke-width="2"/>
 <circle cx="630" cy="282" r="2.5" fill="#a16207"/>
 <polygon points="676,282 685,272.0 722.8,272.0 722.8,292.0 685,292.0" fill="#ffffff" stroke="#a16207" stroke-width="1.6"/>
 <text x="703.9" y="286.5" font-family="Consolas, Menlo, monospace" font-size="12" fill="#a16207" text-anchor="middle" font-weight="bold">STB2</text>
 <text x="620" y="348.5" font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">IO18</text>
-<text x="620" y="362" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">GPIO13 / D7</text>
+<text x="620" y="362" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">GPIO12 / D6</text>
 <line x1="630" y1="344" x2="676" y2="344" stroke="#2563eb" stroke-width="2"/>
 <circle cx="630" cy="344" r="2.5" fill="#2563eb"/>
 <polygon points="676,344 685,334.0 714.6,334.0 714.6,354.0 685,354.0" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
 <text x="699.8" y="348.5" font-family="Consolas, Menlo, monospace" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold">CLK</text>
 <text x="620" y="410.5" font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">IO5</text>
-<text x="620" y="424" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">GPIO0 / D3</text>
+<text x="620" y="424" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">GPIO13 / D7</text>
 <line x1="630" y1="406" x2="676" y2="406" stroke="#16a34a" stroke-width="2"/>
 <circle cx="630" cy="406" r="2.5" fill="#16a34a"/>
 <polygon points="676,406 685,396.0 714.6,396.0 714.6,416.0 685,416.0" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
@@ -37,13 +37,13 @@
 <polygon points="676,468 685,458.0 722.8,458.0 722.8,478.0 685,478.0" fill="#ffffff" stroke="#c026d3" stroke-width="1.6"/>
 <text x="703.9" y="472.5" font-family="Consolas, Menlo, monospace" font-size="12" fill="#c026d3" text-anchor="middle" font-weight="bold">STB3</text>
 <text x="620" y="534.5" font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">IO0</text>
-<text x="620" y="548" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">= CLK (GPIO13)</text>
+<text x="620" y="548" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">= CLK (GPIO12)</text>
 <line x1="630" y1="530" x2="676" y2="530" stroke="#0891b2" stroke-width="2"/>
 <circle cx="630" cy="530" r="2.5" fill="#0891b2"/>
 <polygon points="676,530 685,520.0 722.8,520.0 722.8,540.0 685,540.0" fill="#ffffff" stroke="#0891b2" stroke-width="1.6"/>
 <text x="703.9" y="534.5" font-family="Consolas, Menlo, monospace" font-size="12" fill="#0891b2" text-anchor="middle" font-weight="bold">CLK3</text>
 <text x="620" y="596.5" font-family="Consolas, Menlo, monospace" font-size="13" fill="#1f2937" text-anchor="end" font-weight="bold">IO2</text>
-<text x="620" y="610" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">= DIN (GPIO0)</text>
+<text x="620" y="610" font-family="Consolas, Menlo, monospace" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="normal">= DIN (GPIO13)</text>
 <line x1="630" y1="592" x2="676" y2="592" stroke="#65a30d" stroke-width="2"/>
 <circle cx="630" cy="592" r="2.5" fill="#65a30d"/>
 <polygon points="676,592 685,582.0 722.8,582.0 722.8,602.0 685,602.0" fill="#ffffff" stroke="#65a30d" stroke-width="1.6"/>
@@ -202,8 +202,8 @@
 <text x="1225" y="928" font-family="Consolas, Menlo, monospace" font-size="12" fill="#0d9488" text-anchor="start" font-weight="normal">→ SDA</text>
 <text x="40" y="860" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1f2937" text-anchor="start" font-weight="bold">Notes</text>
 <text x="40" y="878" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">• Display boards run at 5 V, the ESP drives them with 3.3 V logic.</text>
-<text x="40" y="896" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">  Works in practice; if digits flicker, add a 74AHCT125 level shifter.</text>
-<text x="40" y="914" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">• Strapping pins: ESP32 IO0, IO2, IO5 and ESP8266 GPIO0, GPIO15</text>
+<text x="40" y="896" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">  Reference build uses a TXS0108E level shifter (74AHCT125 also works).</text>
+<text x="40" y="914" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">• Strapping pins: ESP32 IO0, IO2, IO5 and ESP8266 GPIO0, GPIO2, GPIO15</text>
 <text x="40" y="932" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">  must keep their default level during power-up.</text>
 <text x="40" y="950" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">• BME280 and DS3231 share the I2C bus (modules have pull-ups).</text>
 <text x="40" y="968" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="normal">• Common GND for all parts.</text>

@@ -119,13 +119,13 @@ def schematic():
     s.text(mx + mw / 2, my + 50, "(grey: ESP8266 NodeMCU / D1 mini)", size=11.5, fill=MUTED, anchor="middle")
 
     sig = [
-        ("IO19", "STB1", "GPIO12 / D6"),
-        ("IO17", "STB2", "GPIO14 / D5"),
-        ("IO18", "CLK", "GPIO13 / D7"),
-        ("IO5", "DIN", "GPIO0 / D3"),
+        ("IO19", "STB1", "GPIO14 / D5"),
+        ("IO17", "STB2", "GPIO2 / D4"),
+        ("IO18", "CLK", "GPIO12 / D6"),
+        ("IO5", "DIN", "GPIO13 / D7"),
         ("IO4", "STB3", "GPIO15 / D8"),
-        ("IO0", "CLK3", "= CLK (GPIO13)"),
-        ("IO2", "DIN3", "= DIN (GPIO0)"),
+        ("IO0", "CLK3", "= CLK (GPIO12)"),
+        ("IO2", "DIN3", "= DIN (GPIO13)"),
         ("IO22", "SDA", "GPIO4 / D2"),
         ("IO21", "SCL", "GPIO5 / D1"),
     ]
@@ -208,8 +208,8 @@ def schematic():
     notes = [
         "Notes",
         "• Display boards run at 5 V, the ESP drives them with 3.3 V logic.",
-        "  Works in practice; if digits flicker, add a 74AHCT125 level shifter.",
-        "• Strapping pins: ESP32 IO0, IO2, IO5 and ESP8266 GPIO0, GPIO15",
+        "  Reference build uses a TXS0108E level shifter (74AHCT125 also works).",
+        "• Strapping pins: ESP32 IO0, IO2, IO5 and ESP8266 GPIO0, GPIO2, GPIO15",
         "  must keep their default level during power-up.",
         "• BME280 and DS3231 share the I2C bus (modules have pull-ups).",
         "• Common GND for all parts.",

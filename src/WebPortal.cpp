@@ -113,6 +113,7 @@ void WebPortal::registerRoutes()
   server_.on("/", HTTP_GET, [this]() { handleRoot(); });
   server_.on("/save", HTTP_POST, [this]() { handleSave(); });
   server_.on("/refresh", HTTP_POST, [this]() { handleRefresh(); });
+  server_.on("/test", HTTP_POST, [this]() { handleTest(); });
   server_.onNotFound([this]() { handleNotFound(); });
   server_.begin();
   started_ = true;
@@ -136,6 +137,13 @@ void WebPortal::handle()
 bool WebPortal::setupTimedOut() const
 {
   return setupMode_ && setupTimeoutMs_ > 0 && millis() - setupStartMs_ >= setupTimeoutMs_;
+}
+
+int WebPortal::consumeTestRequest()
+{
+  int r = testRequest_;
+  testRequest_ = -1;
+  return r;
 }
 
 bool WebPortal::consumeRefreshRequest()
@@ -179,7 +187,13 @@ void WebPortal::handleRoot()
     body += F("<div class=\"card\"><h2>Status</h2>");
     status_(body);
     body += F("<form method=\"post\" action=\"/refresh\"><button class=\"sec\">Download prayer times now</button>"
-              "<br><small>Counts against the daily API limit.</small></form></div>");
+              "<br><small>Counts against the daily API limit.</small></form>"
+              "<form method=\"post\" action=\"/test\"><h2>Display test</h2>"
+              "<button class=\"sec\" name=\"mode\" value=\"1\">All segments on</button> "
+              "<button class=\"sec\" name=\"mode\" value=\"2\">Position numbers</button> "
+              "<button class=\"sec\" name=\"mode\" value=\"0\">Normal display</button>"
+              "<br><small>Position numbers: every digit shows the last digit of its position (0-9), "
+              "positions 10-19 with dot.</small></form></div>");
   }
 
   body += F("<form method=\"post\" action=\"/save\"><div class=\"card\"><h2>Wi-Fi</h2>");
@@ -239,6 +253,17 @@ void WebPortal::handleSave()
   }
   sendPage(F("<div class=\"card\">Saved. The clock restarts and connects to the configured Wi-Fi.</div>"));
   restartAtMs_ = millis() + 1500;
+}
+
+void WebPortal::handleTest()
+{
+  if (!checkAuth()) {
+    return;
+  }
+  int mode = server_.arg("mode").toInt();
+  testRequest_ = (mode >= 0 && mode <= 2) ? mode : 0;
+  server_.sendHeader("Location", "/");
+  server_.send(303);
 }
 
 void WebPortal::handleRefresh()

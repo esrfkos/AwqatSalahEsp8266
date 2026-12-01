@@ -70,6 +70,7 @@ of Religious Affairs (Diyanet) and shows them on the original 7-segment display.
 |---|---|
 | Eratec prayer time clock | display boards with two (prayer times) or three (plus clock/date) TA6932 LED driver chips |
 | ESP32 or ESP8266 board | e.g. ESP32 DevKit, NodeMCU, Wemos D1 mini |
+| Level shifter (recommended) | e.g. TXS0108E module (HW-221), 3.3 V ↔ 5 V for STB/CLK/DIN |
 | BME280 module (optional) | temperature and humidity, I2C |
 | DS3231 RTC module (optional) | backup clock with battery, I2C |
 | 5 V supply | the clock's own supply can usually be reused, the board regulates to 3.3 V |
@@ -92,10 +93,10 @@ update it together with `config.h` when you change pins.
 
 | Signal | ESP32 GPIO | ESP8266 GPIO (pin) |
 |---|---|---|
-| TA6932 chip 1 STB | 19 | 12 (D6) |
-| TA6932 chip 2 STB | 17 | 14 (D5) |
-| TA6932 chip 1+2 CLK | 18 | 13 (D7) |
-| TA6932 chip 1+2 DIN | 5 | 0 (D3) |
+| TA6932 chip 1 STB | 19 | 14 (D5) |
+| TA6932 chip 2 STB | 17 | 2 (D4) |
+| TA6932 chip 1+2 CLK | 18 | 12 (D6) |
+| TA6932 chip 1+2 DIN | 5 | 13 (D7) |
 | TA6932 chip 3 STB | 4 | 15 (D8) |
 | TA6932 chip 3 CLK | 0 | shared with chip 1+2 |
 | TA6932 chip 3 DIN | 2 | shared with chip 1+2 |
@@ -108,11 +109,14 @@ Default feature set per board (change in `config.h`):
 | | ESP32 | ESP8266 |
 |---|---|---|
 | Display chips | 3 (with clock/date) | 2 |
-| Temperature | BME280 | DS3231 |
-| RTC | none | DS3231 |
+| Temperature | BME280 | none |
+| RTC | none | none (DS3231 optional) |
 
-**Strapping pins:** ESP32 GPIO0, GPIO2 and GPIO5 as well as ESP8266 GPIO0 and
-GPIO15 decide the boot mode. They must stay at their default level while the
+The ESP8266 values are those of the tested reference build: LoLin NodeMCU v3,
+TXS0108E level shifter between NodeMCU and display, 5 V / 1 A supply.
+
+**Strapping pins:** ESP32 GPIO0, GPIO2 and GPIO5 as well as ESP8266 GPIO0,
+GPIO2 (D4) and GPIO15 (D8) decide the boot mode. They must stay at their default level while the
 board powers up. If the board does not boot with the display connected, move
 the line to another pin.
 

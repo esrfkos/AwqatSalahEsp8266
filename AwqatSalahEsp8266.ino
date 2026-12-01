@@ -103,6 +103,7 @@ static void statusHtml(String& html);
 static WebPortal portal(settings, saveSettings, statusHtml);
 
 static bool otaActive = false;
+static int  displayTest = 0;   // 0 off, 1 all segments, 2 position numbers
 
 // ---------------------------------------------------------------------------
 // Display
@@ -677,6 +678,19 @@ static uint8_t fetchPrayerTimes(uint32_t todayKey)
 // Rendering
 // ===========================================================================
 
+// Test patterns for checking the wiring and the digit positions
+static void showDisplayTest(int mode)
+{
+  for (uint8_t pos = 0; pos < display.digitCount(); pos++) {
+    if (mode == 1) {
+      display.set(pos, 0xFF);
+    } else {
+      display.set(pos, segDigit(pos % 10) | ((pos / 10) % 2 ? SEG_DOT : 0));
+    }
+  }
+  display.flush();
+}
+
 // now: current local time, nullptr if unknown
 static void renderDisplay(const struct tm* now)
 {
@@ -827,6 +841,16 @@ void loop()
   } else {
     ArduinoOTA.handle();
   }
+  int test = portal.consumeTestRequest();
+  if (test >= 0) {
+    displayTest = test;
+    Serial.printf("Display test %d\n", displayTest);
+    if (displayTest) {
+      showDisplayTest(displayTest);
+    } else {
+      lastShownMinute = -1;   // back to the normal display
+    }
+  }
   if (otaActive) {
     return;                 // keep the progress display, no downloads during an update
   }
@@ -885,7 +909,7 @@ void loop()
   }
 
   // redraw once per minute (only changed chips are sent)
-  if (now.tm_min != lastShownMinute) {
+  if (!displayTest && now.tm_min != lastShownMinute) {
     lastShownMinute = now.tm_min;
     renderDisplay(&now);
   }
