@@ -378,6 +378,7 @@ static void setupSensors()
 #endif
 }
 
+#if TEMPERATURE_SOURCE != TEMP_NONE
 // Rounded value or -1 if not available
 static int readTemperature()
 {
@@ -389,6 +390,7 @@ static int readTemperature()
 #endif
   return isnan(t) ? -1 : (int)lroundf(t);
 }
+#endif
 
 #if TOP_LEFT_FIELD == FIELD_HUMIDITY
 static int readHumidity()

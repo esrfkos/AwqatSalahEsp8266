@@ -112,12 +112,13 @@ bool PrayerTable::load(fs::FS& fs, const char* path, const char* cityId)
     return false;
   }
   FileHeader h;
-  bool ok = f.read(reinterpret_cast<uint8_t*>(&h), sizeof(h)) == sizeof(h)
+  // read() returns int on ESP8266 and size_t on ESP32, hence the casts
+  bool ok = (size_t)f.read(reinterpret_cast<uint8_t*>(&h), sizeof(h)) == sizeof(h)
          && h.magic == FILE_MAGIC
          && h.version == FILE_VERSION
          && h.count <= CAPACITY
          && strncmp(h.city, cityId, sizeof(h.city) - 1) == 0
-         && f.read(reinterpret_cast<uint8_t*>(days_), sizeof(DayTimes) * h.count) == sizeof(DayTimes) * h.count;
+         && (size_t)f.read(reinterpret_cast<uint8_t*>(days_), sizeof(DayTimes) * h.count) == sizeof(DayTimes) * h.count;
   f.close();
   count_ = ok ? h.count : 0;
   if (ok) {

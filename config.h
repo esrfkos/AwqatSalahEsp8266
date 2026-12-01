@@ -121,9 +121,11 @@
   #define PIN_I2C_SDA          4    // D2
   #define PIN_I2C_SCL          5    // D1
 
+  // Reference build: LoLin NodeMCU v3 + TXS0108E level shifter (HW-221), no sensors.
+  // Set USE_RTC_DS3231 1 and TEMPERATURE_SOURCE TEMP_DS3231 if a DS3231 is connected.
   #define USE_BME280           0
-  #define USE_RTC_DS3231       1
-  #define TEMPERATURE_SOURCE   TEMP_DS3231
+  #define USE_RTC_DS3231       0
+  #define TEMPERATURE_SOURCE   TEMP_NONE
 
 #else
   #error "Unsupported board: select an ESP32 or ESP8266 board"
